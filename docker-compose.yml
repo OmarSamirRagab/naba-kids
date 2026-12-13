@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: naba-marketing-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: naba_marketing
+      POSTGRES_USER: naba
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_password}
+    ports:
+      - "5433:5432"
+    volumes:
+      - naba_marketing_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U naba -d naba_marketing"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+volumes:
+  naba_marketing_data:

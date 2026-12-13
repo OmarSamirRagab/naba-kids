@@ -1,0 +1,31 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: always
+spring:
+  application:
+    name: naba-kids-marketing-agent
+  config:
+    # Load local secrets from .env (project root or backend/) instead of hard-coding them.
+    import:
+      - optional:file:../.env[.properties]
+      - optional:file:./.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/naba_marketing}
+    username: ${DB_USERNAME:naba}
+    password: ${DB_PASSWORD:local_dev_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
